@@ -158,7 +158,8 @@ static int curlGet(const FetchArgument &argument, FetchResult &result)
     {
         if(startsWith(argument.proxy, "cors:"))
         {
-            header_list = curl_slist_append(header_list, "X-Requested-With: subconverter " VERSION);
+            // header_list = curl_slist_append(header_list, "X-Requested-With: subconverter " VERSION);
+            header_list = curl_slist_append(header_list, "X-Requested-With: null " VERSION);
             new_url = argument.proxy.substr(5) + argument.url;
         }
         else
@@ -178,8 +179,11 @@ static int curlGet(const FetchArgument &argument, FetchResult &result)
         if(!argument.request_headers->contains("User-Agent"))
             curl_easy_setopt(curl_handle, CURLOPT_USERAGENT, user_agent_str);
     }
-    header_list = curl_slist_append(header_list, "SubConverter-Request: 1");
-    header_list = curl_slist_append(header_list, "SubConverter-Version: " VERSION);
+    
+    // Do not expose subconverter identity to remote subscription servers.
+    // header_list = curl_slist_append(header_list, "SubConverter-Request: 1");
+    // header_list = curl_slist_append(header_list, "SubConverter-Version: " VERSION);
+    
     if(header_list)
         curl_easy_setopt(curl_handle, CURLOPT_HTTPHEADER, header_list);
 
