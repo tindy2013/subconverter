@@ -116,13 +116,23 @@ jobs:
         include:
           - arch: x86
             artifact: subconverter_win32
+            os: windows-latest
             env: i686
+            compiler: gcc
             msystem: MINGW32
           - arch: amd64
             artifact: subconverter_win64
+            os: windows-latest
             env: x86_64
+            compiler: gcc
             msystem: MINGW64
-    runs-on: windows-latest
+          - arch: arm64
+            artifact: subconverter_winarm64
+            os: windows-11-arm
+            env: clang-aarch64
+            compiler: gcc-compat
+            msystem: CLANGARM64
+    runs-on: ${{ matrix.os }}
     name: Windows ${{ matrix.arch }} Build
     defaults:
       run:
@@ -142,7 +152,7 @@ jobs:
       uses: msys2/setup-msys2@v2
       with:
         update: true
-        install: base-devel git mingw-w64-${{ matrix.env }}-gcc mingw-w64-${{ matrix.env }}-cmake mingw-w64-${{ matrix.env }}-pcre2 mingw-w64-${{ matrix.env }}-brotli mingw-w64-${{ matrix.env }}-zstd patch
+        install: base-devel git mingw-w64-${{ matrix.env }}-${{ matrix.compiler }} mingw-w64-${{ matrix.env }}-cmake mingw-w64-${{ matrix.env }}-pcre2 mingw-w64-${{ matrix.env }}-brotli mingw-w64-${{ matrix.env }}-zstd patch
         msystem: ${{ matrix.msystem }}
         path-type: inherit
     - name: Add commit id into version
