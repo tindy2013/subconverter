@@ -1,3 +1,4 @@
+#include <exception>
 #include <string>
 #ifdef MALLOC_TRIM
 #include <malloc.h>
